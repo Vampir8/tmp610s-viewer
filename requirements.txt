@@ -1,0 +1,3 @@
+starlette>=0.46,<2
+uvicorn>=0.34,<1
+tmp610s @ git+https://gitlab.com/geckopebble/fnirsi-remote.git@b4c26ab786aa70ac6d0fc6d1e97fb18665e2b6bf
