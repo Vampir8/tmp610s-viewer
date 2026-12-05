@@ -70,6 +70,8 @@ html.obs, .obs body, .obs .display, .obs .chart { background: transparent; }
 .obs[data-overlay-layout="chart"] .display { display: none; }
 .obs .chart { padding: 10px 12px; margin-top: 8px; }
 .obs .chart canvas { height: 204px; }
+.obs[data-overlay-size="full"] #gauge { height: 88px; }
+.obs[data-overlay-size="full"] .reading { margin-top: -4px; line-height: 1.12; }
 
 .obs[data-overlay-size="mini"] main { padding: 6px 8px; }
 .obs[data-overlay-size="mini"] .status, .obs[data-overlay-size="mini"] #function { font-size: .75rem; }
