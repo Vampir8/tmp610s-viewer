@@ -30,15 +30,20 @@ a { margin-left: auto; color: var(--accent); text-underline-offset: .25em; }
 .chart-head span, .axis { font-size: .8rem; color: var(--muted); }
 canvas { display: block; width: 100%; height: 204px; margin: 12px 0 6px; }
 .axis { padding-left: 65px; }
-html.obs { color-scheme: normal; }
-html.obs, .obs body { background: transparent; }
+html.obs {
+  color-scheme: normal;
+  --edge: rgba(255, 255, 255, .36);
+  --muted: #fff;
+  --accent: #fff;
+  --canvas-shadow: #000;
+  color: #fff;
+  text-shadow: 0 1px 3px black, 0 1px 7px black, 1px 0 2px black;
+}
+html.obs, .obs body, .obs .display, .obs .chart { background: transparent; }
+.obs .display, .obs .chart { border-color: transparent; }
 .obs main { width: 100%; padding: 12px 16px; }
 .obs header { margin: 0 0 2px; }
 .obs header h1, .obs[data-overlay-size="full"] .status[data-state="live"] { display: none; }
-.obs .status {
-  color: white;
-  text-shadow: 0 1px 3px black, 0 1px 7px black, 1px 0 2px black;
-}
 .gauge { width: min(100%, 340px); margin: 0 auto; }
 #gauge { height: 110px; margin: 4px 0 0; }
 .display { text-align: center; }
@@ -63,39 +68,18 @@ html.obs, .obs body { background: transparent; }
 .obs .locale, .obs .overlay-links,
 .obs[data-overlay-layout="reading"] .chart,
 .obs[data-overlay-layout="chart"] .display { display: none; }
-.obs .chart {
-  --edge: rgba(215, 231, 248, .28);
-  --muted: #d7e7f8;
-  --accent: #6fd4ff;
-  color: #fff;
-  background: rgba(12, 27, 44, .82);
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-top: 8px;
-}
+.obs .chart { padding: 10px 12px; margin-top: 8px; }
 .obs .chart canvas { height: 204px; }
-.obs[data-overlay-size="full"] .chart {
-  --edge: rgba(255, 255, 255, .36);
-  --muted: #fff;
-  --accent: #fff;
-  background: transparent;
-  border-color: transparent;
-  text-shadow: 0 1px 4px #000;
-}
 
 .obs[data-overlay-size="mini"] main { padding: 6px 8px; }
 .obs[data-overlay-size="mini"] .status, .obs[data-overlay-size="mini"] #function { font-size: .75rem; }
-.obs[data-overlay-size="mini"] .display { background: transparent; border: 0; padding: 0; text-align: left; }
+.obs[data-overlay-size="mini"] .display { border: 0; padding: 0; text-align: left; }
 .obs[data-overlay-size="mini"] .gauge, .obs[data-overlay-size="mini"] #range,
 .obs[data-overlay-size="mini"] #extremes { display: none; }
 .obs[data-overlay-size="mini"] .reading {
   justify-content: flex-start;
   font-size: clamp(24px, 10vw, 52px);
   line-height: 1.08;
-}
-.obs[data-overlay-size="mini"] .reading, .obs[data-overlay-size="mini"] #function {
-  color: white;
-  text-shadow: 0 1px 3px black, 0 1px 7px black, 1px 0 2px black;
 }
 .obs[data-overlay-size="mini"] .chart { margin-top: 5px; padding: 6px 8px; }
 .obs[data-overlay-size="mini"] .chart h2 { font-size: .8rem; }

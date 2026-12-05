@@ -59,6 +59,15 @@ function setFeedback(key) {
   feedback.textContent = key ? t(key) : "";
 }
 
+function applyCanvasShadow(ctx, colors) {
+  const shadow = colors.getPropertyValue("--canvas-shadow").trim();
+  if (shadow) {
+    ctx.shadowColor = shadow;
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetY = 1;
+  }
+}
+
 function draw(history, now, measurementUnit) {
   const { width, height } = canvas.getBoundingClientRect();
   if (!width || !height) return;
@@ -67,12 +76,8 @@ function draw(history, now, measurementUnit) {
   canvas.height = height * scale;
   const ctx = canvas.getContext("2d");
   ctx.scale(scale, scale);
-  if (document.documentElement.dataset.overlaySize === "full") {
-    ctx.shadowColor = "#000";
-    ctx.shadowBlur = 3;
-  }
-
   const colors = getComputedStyle(canvas);
+  applyCanvasShadow(ctx, colors);
   const left = 65;
   const top = 14;
   const right = width - 8;
@@ -137,6 +142,8 @@ function drawGauge(reading, history) {
   gauge.height = height * scale;
   const ctx = gauge.getContext("2d");
   ctx.scale(scale, scale);
+  const colors = getComputedStyle(gauge);
+  applyCanvasShadow(ctx, colors);
   const radius = Math.min(width * .43, 140);
   const centerY = radius + 16;
   const start = 1.19 * Math.PI;
@@ -149,10 +156,10 @@ function drawGauge(reading, history) {
     ctx.arc(width / 2, centerY, radius, start, stop);
     ctx.stroke();
   };
-  arc("#d6e1eb", end);
+  arc(colors.getPropertyValue("--edge"), end);
   if (reading?.value == null || min === null) return;
   const position = min === max ? .5 : Math.max(0, Math.min(1, (reading.value - min) / (max - min)));
-  arc("#135dbb", start + (end - start) * position);
+  arc(colors.getPropertyValue("--accent"), start + (end - start) * position);
 }
 
 function render(data) {
