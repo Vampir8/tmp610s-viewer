@@ -22,10 +22,10 @@ On Linux, run `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requi
   | Layout | Full URL | Full source size | Mini source size |
   |---|---|---|---|
   | Reading | [`/obs`](http://127.0.0.1:8765/obs) | 640 × 380 px | 360 × 100 px |
-  | Chart | [`/obs?layout=chart`](http://127.0.0.1:8765/obs?layout=chart) | 640 × 280 px | 360 × 160 px |
-  | Reading and chart | [`/obs?layout=both`](http://127.0.0.1:8765/obs?layout=both) | 640 × 680 px | 360 × 240 px |
+  | Chart | [`/obs?layout=chart`](http://127.0.0.1:8765/obs?layout=chart) | 640 × 280 px | 1080 × 160 px |
+  | Reading and chart | [`/obs?layout=both`](http://127.0.0.1:8765/obs?layout=both) | 640 × 680 px | 1080 × 240 px |
 
-  All OBS layouts use transparent backgrounds, white readings and chart traces, and dark shadows for contrast. Reading Mini is compact, and Reading Full includes the dial, range, and extrema from the dashboard. Chart Mini shows 10 seconds, and Chart Full shows 60 seconds. Set `size=mini` in the URL, for example [Reading and chart, Mini](http://127.0.0.1:8765/obs?layout=both&size=mini). Full is the default.
+  All OBS layouts use transparent backgrounds, white readings and chart traces, and dark shadows for contrast. Reading Mini is compact, and Reading Full includes the dial, range, and extrema from the dashboard. Chart Mini shows 10 seconds and fills one third of the source width, so a 1080 px source leaves about 355 px for the chart. Chart Full shows 60 seconds. Set `size=mini` in the URL, for example [Reading and chart, Mini](http://127.0.0.1:8765/obs?layout=both&size=mini). Full is the default.
 
 - **Meter controls** let you select a function and range, toggle HOLD, and set or clear relative measurement (REL). Click **Apply** to send a function or range change. Check the probe jacks and connections before changing the measurement function. Available manual ranges depend on the function.
 - **Save and export** adds individual readings to a list in the current tab. **Download CSV** exports the list with UTC timestamps, modes, units, overload flags, and REL state. Download it before closing the tab.

@@ -29,7 +29,8 @@ a { margin-left: auto; color: var(--accent); text-underline-offset: .25em; }
 .chart-head, .axis { display: flex; justify-content: space-between; gap: 10px; }
 .chart-head span, .axis { font-size: .8rem; color: var(--muted); }
 canvas { display: block; width: 100%; height: 204px; margin: 12px 0 6px; }
-.axis { padding-left: 65px; }
+.chart { --axis-inset: 65px; }
+.axis { padding-left: var(--axis-inset); }
 html.obs {
   color-scheme: normal;
   --edge: rgba(255, 255, 255, .36);
@@ -83,7 +84,17 @@ html.obs, .obs body, .obs .display, .obs .chart { background: transparent; }
   font-size: clamp(24px, 10vw, 52px);
   line-height: 1.08;
 }
-.obs[data-overlay-size="mini"] .chart { margin-top: 5px; padding: 6px 8px; }
+.obs[data-overlay-size="mini"] .chart {
+  --axis-inset: 34px;
+  width: calc(100% / 3);
+  margin-top: 5px;
+  padding: 6px 8px;
+  container-type: inline-size;
+}
+@container (max-width: 180px) {
+  .obs[data-overlay-size="mini"] .chart-head { flex-wrap: wrap; gap: 2px; }
+  .obs[data-overlay-size="mini"] .axis span:nth-child(2) { display: none; }
+}
 .obs[data-overlay-size="mini"] .chart h2 { font-size: .8rem; }
 .obs[data-overlay-size="mini"] .chart-head span, .obs[data-overlay-size="mini"] .axis { font-size: .7rem; }
 .obs[data-overlay-size="mini"] .chart canvas { height: 92px; margin-top: 6px; }

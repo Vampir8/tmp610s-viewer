@@ -78,7 +78,7 @@ function draw(history, now, measurementUnit) {
   ctx.scale(scale, scale);
   const colors = getComputedStyle(canvas);
   applyCanvasShadow(ctx, colors);
-  const left = 65;
+  const left = parseFloat(colors.getPropertyValue("--axis-inset"));
   const top = 14;
   const right = width - 8;
   const bottom = height - 12;
@@ -89,7 +89,8 @@ function draw(history, now, measurementUnit) {
   const pad = (high - low) * .1 || Math.abs(high) * .005 || .01;
   const min = low - pad;
   const max = high + pad;
-  ctx.font = "11px Segoe UI, sans-serif";
+  const narrow = width < 180;
+  ctx.font = (narrow ? "9px " : "11px ") + "Segoe UI, sans-serif";
   ctx.textAlign = "right";
   ctx.textBaseline = "middle";
   for (let i = 0; i <= 4; i++) {
@@ -101,7 +102,8 @@ function draw(history, now, measurementUnit) {
     ctx.stroke();
     if (readings.length) {
       ctx.fillStyle = colors.getPropertyValue("--muted");
-      ctx.fillText(Number((max - (max - min) * i / 4).toPrecision(5)), left - 8, y);
+      const tick = Number((max - (max - min) * i / 4).toPrecision(narrow ? 3 : 5));
+      ctx.fillText(tick, left - 6, y, left - 8);
     }
   }
   ctx.fillStyle = colors.getPropertyValue("--muted");
