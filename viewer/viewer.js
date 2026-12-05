@@ -6,10 +6,7 @@ const range = document.getElementById("range");
 const gauge = document.getElementById("gauge");
 const extremes = document.getElementById("extremes");
 const canvas = document.getElementById("chart");
-const overlayLayout = document.getElementById("overlay-layout");
-const overlaySize = document.getElementById("overlay-size");
-const overlayLink = document.getElementById("overlay");
-const language = document.getElementById("language");
+const chartSeconds = document.documentElement.dataset.overlaySize === "mini" ? 10 : 60;
 const storageKey = "tmp610s.language";
 const requestedLanguage = new URLSearchParams(location.search).get("lang");
 const supported = code => Object.hasOwn(translations, code);
@@ -32,7 +29,16 @@ function setLocale(code) {
   language.value = locale;
   document.documentElement.lang = locale;
   document.title = t("title");
-  updateOverlayLink();
+  for (const link of document.querySelectorAll("[data-overlay]")) {
+    const params = new URLSearchParams({ lang: locale });
+    if (link.dataset.overlay !== "reading") params.set("layout", link.dataset.overlay);
+    if (link.dataset.size === "mini") params.set("size", "mini");
+    link.href = "/obs?" + params;
+  }
+  document.getElementById("chart-window").textContent = t("window", { seconds: chartSeconds });
+  canvas.setAttribute("aria-label", t("chartLabel", { seconds: chartSeconds }));
+  document.getElementById("chart-start").textContent = "−" + chartSeconds + " s";
+  document.getElementById("chart-middle").textContent = "−" + chartSeconds / 2 + " s";
   for (const element of document.querySelectorAll("[data-text]")) {
     element.textContent = t(element.dataset.text);
   }
@@ -48,16 +54,6 @@ function setLocale(code) {
   render(lastState);
 }
 
-function updateOverlayLink() {
-  const params = new URLSearchParams({ lang: locale });
-  if (overlayLayout.value !== "reading") params.set("layout", overlayLayout.value);
-  if (overlaySize.value === "mini") params.set("size", "mini");
-  overlayLink.href = "/obs?" + params;
-}
-
-overlayLayout.addEventListener("change", updateOverlayLink);
-overlaySize.addEventListener("change", updateOverlayLink);
-
 function setFeedback(key) {
   feedbackKey = key;
   feedback.textContent = key ? t(key) : "";
@@ -71,13 +67,18 @@ function draw(history, now, measurementUnit) {
   canvas.height = height * scale;
   const ctx = canvas.getContext("2d");
   ctx.scale(scale, scale);
+  if (document.documentElement.dataset.overlaySize === "full") {
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 3;
+  }
 
   const colors = getComputedStyle(canvas);
   const left = 65;
   const top = 14;
   const right = width - 8;
   const bottom = height - 12;
-  const readings = history.filter(([, v]) => v !== null).map(([, v]) => v);
+  const visible = history.filter(([time]) => time >= now - chartSeconds);
+  const readings = visible.filter(([, v]) => v !== null).map(([, v]) => v);
   const low = readings.length ? Math.min(...readings) : 0;
   const high = readings.length ? Math.max(...readings) : 1;
   const pad = (high - low) * .1 || Math.abs(high) * .005 || .01;
@@ -105,9 +106,9 @@ function draw(history, now, measurementUnit) {
   ctx.strokeStyle = ctx.fillStyle = colors.getPropertyValue("--accent");
   ctx.lineWidth = 2;
   let previous = null;
-  for (const [t, v] of history) {
+  for (const [t, v] of visible) {
     if (v === null) { previous = null; continue; }
-    const x = Math.max(left, right - (now - t) / 60 * (right - left));
+    const x = Math.max(left, right - (now - t) / chartSeconds * (right - left));
     const y = bottom - (v - min) / (max - min) * (bottom - top);
     ctx.beginPath();
     if (previous && t - previous.t <= 4) {
