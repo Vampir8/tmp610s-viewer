@@ -6,6 +6,9 @@ const range = document.getElementById("range");
 const gauge = document.getElementById("gauge");
 const extremes = document.getElementById("extremes");
 const canvas = document.getElementById("chart");
+const overlayLayout = document.getElementById("overlay-layout");
+const overlaySize = document.getElementById("overlay-size");
+const overlayLink = document.getElementById("overlay");
 const language = document.getElementById("language");
 const storageKey = "tmp610s.language";
 const requestedLanguage = new URLSearchParams(location.search).get("lang");
@@ -29,7 +32,7 @@ function setLocale(code) {
   language.value = locale;
   document.documentElement.lang = locale;
   document.title = t("title");
-  document.getElementById("overlay").href = "/obs?lang=" + encodeURIComponent(locale);
+  updateOverlayLink();
   for (const element of document.querySelectorAll("[data-text]")) {
     element.textContent = t(element.dataset.text);
   }
@@ -45,6 +48,16 @@ function setLocale(code) {
   render(lastState);
 }
 
+function updateOverlayLink() {
+  const params = new URLSearchParams({ lang: locale });
+  if (overlayLayout.value !== "reading") params.set("layout", overlayLayout.value);
+  if (overlaySize.value === "mini") params.set("size", "mini");
+  overlayLink.href = "/obs?" + params;
+}
+
+overlayLayout.addEventListener("change", updateOverlayLink);
+overlaySize.addEventListener("change", updateOverlayLink);
+
 function setFeedback(key) {
   feedbackKey = key;
   feedback.textContent = key ? t(key) : "";
@@ -59,6 +72,7 @@ function draw(history, now, measurementUnit) {
   const ctx = canvas.getContext("2d");
   ctx.scale(scale, scale);
 
+  const colors = getComputedStyle(canvas);
   const left = 65;
   const top = 14;
   const right = width - 8;
@@ -74,21 +88,21 @@ function draw(history, now, measurementUnit) {
   ctx.textBaseline = "middle";
   for (let i = 0; i <= 4; i++) {
     const y = top + (bottom - top) * i / 4;
-    ctx.strokeStyle = "#d6e1eb";
+    ctx.strokeStyle = colors.getPropertyValue("--edge");
     ctx.beginPath();
     ctx.moveTo(left, y);
     ctx.lineTo(right, y);
     ctx.stroke();
     if (readings.length) {
-      ctx.fillStyle = "#51667b";
+      ctx.fillStyle = colors.getPropertyValue("--muted");
       ctx.fillText(Number((max - (max - min) * i / 4).toPrecision(5)), left - 8, y);
     }
   }
-  ctx.fillStyle = "#51667b";
+  ctx.fillStyle = colors.getPropertyValue("--muted");
   ctx.textAlign = "left";
   if (readings.length) ctx.fillText(measurementUnit, left + 6, 6);
   else ctx.fillText(t("noSamples"), left + 6, height / 2);
-  ctx.strokeStyle = ctx.fillStyle = "#135dbb";
+  ctx.strokeStyle = ctx.fillStyle = colors.getPropertyValue("--accent");
   ctx.lineWidth = 2;
   let previous = null;
   for (const [t, v] of history) {

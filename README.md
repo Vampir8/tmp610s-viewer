@@ -17,7 +17,16 @@ py -3.13 -m venv .venv
 On Linux, run `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, and `.venv/bin/python viewer.py`. Add `--demo` to try the controls with simulated readings, `--port 8766` to change the port, or `--address` to select a meter. The viewer listens on the local computer.
 
 - **[Dashboard](http://127.0.0.1:8765/)** shows the current reading, a dial scaled to the last 60 seconds of readings, and a chart. Changing function or unit starts a new chart series.
-- **[OBS overlay](http://127.0.0.1:8765/obs)** shows the reading on a transparent background. In OBS on the same computer, add a **Browser** source with this URL and start with **640 × 220 px**. To show the complete dashboard and chart, use the dashboard URL and **960 × 1050 px** as a starting point.
+- **OBS overlays** share the same live data as the dashboard. Choose **OBS layout** and **OBS size**, then click **Open overlay** and use that tab's URL in an OBS **Browser** source. The chart layouts use a translucent chart card for readability over video.
+
+  | Layout | Full URL | Full source size | Mini source size |
+  |---|---|---|---|
+  | Reading | [`/obs`](http://127.0.0.1:8765/obs) | 640 × 220 px | 360 × 100 px |
+  | Chart | [`/obs?layout=chart`](http://127.0.0.1:8765/obs?layout=chart) | 640 × 280 px | 360 × 160 px |
+  | Reading and chart | [`/obs?layout=both`](http://127.0.0.1:8765/obs?layout=both) | 640 × 420 px | 360 × 240 px |
+
+  Mini uses the same layout with tighter spacing, a smaller reading, and a shorter chart. Set `size=mini` in the URL, for example [Reading and chart, Mini](http://127.0.0.1:8765/obs?layout=both&size=mini). Full is the default.
+
 - **Meter controls** let you select a function and range, toggle HOLD, and set or clear relative measurement (REL). Click **Apply** to send a function or range change. Check the probe jacks and connections before changing the measurement function. Available manual ranges depend on the function.
 - **Save and export** adds individual readings to a list in the current tab. **Download CSV** exports the list with UTC timestamps, modes, units, overload flags, and REL state. Download it before closing the tab.
 
@@ -25,7 +34,7 @@ The dashboard and OBS share one BLE connection. Disconnect the FNIRSI phone app 
 
 ### Dashboard languages
 
-The dashboard defaults to English. Choose **English** or **Polski** in the header. The browser remembers the choice separately for each viewer address. For OBS, append `?lang=en` or `?lang=pl` to the overlay URL to set the language explicitly, for example <http://127.0.0.1:8765/obs?lang=pl>.
+The dashboard defaults to English. Choose **English** or **Polski** in the header. The browser remembers the choice separately for each viewer address. For OBS, set the `lang=en` or `lang=pl` query parameter in the overlay URL to set the language explicitly, for example <http://127.0.0.1:8765/obs?lang=pl>.
 
 To add a language, add a catalog to [viewer/translations.js](viewer/translations.js) using a BCP 47 code such as `de`. Set `name` to the label the language uses for itself and follow the English catalog's keys. Leave placeholders such as `{index}`, `{value}`, and `{unit}` intact. The selector picks up new catalogs automatically and missing strings fall back to English. Mode aliases, BLE units, and CSV column names are shared across languages.
 

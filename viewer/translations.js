@@ -1,7 +1,9 @@
 const translations = {
   en: {
     name: "English",
-    title: "TMP-610S dashboard", language: "Language", overlay: "OBS overlay ↗",
+    title: "TMP-610S dashboard", language: "Language", overlay: "Open overlay ↗", overlayLayout: "OBS layout",
+    overlayReading: "Reading", overlayChart: "Chart", overlayBoth: "Reading and chart",
+    overlaySize: "OBS size", overlayFull: "Full", overlayMini: "Mini",
     reading: "Meter reading", multimeter: "Multimeter", extremaLabel: "Minimum and maximum over the last 60 seconds",
     controls: "Meter controls", function: "Function", range: "Range", manual: "Manual {index}",
     apply: "Apply", probeHint: "Check the probe jacks and connections before changing the function.",
@@ -27,7 +29,9 @@ const translations = {
   },
   pl: {
     name: "Polski",
-    title: "Podgląd TMP-610S", language: "Język", overlay: "Widok OBS ↗",
+    title: "Podgląd TMP-610S", language: "Język", overlay: "Otwórz nakładkę ↗", overlayLayout: "Układ OBS",
+    overlayReading: "Odczyt", overlayChart: "Wykres", overlayBoth: "Odczyt i wykres",
+    overlaySize: "Rozmiar OBS", overlayFull: "Full", overlayMini: "Mini",
     reading: "Odczyt miernika", multimeter: "Multimetr", extremaLabel: "Minimum i maksimum z ostatnich 60 sekund",
     controls: "Sterowanie multimetrem", function: "Funkcja", range: "Zakres", manual: "Ręczny {index}",
     apply: "Zastosuj", probeHint: "Przed zmianą funkcji sprawdź gniazda i podłączenie sond.",

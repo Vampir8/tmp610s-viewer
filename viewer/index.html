@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TMP-610S dashboard</title>
-  <script>if (location.pathname === "/obs") document.documentElement.classList.add("obs");</script>
+  <script>
+    if (location.pathname === "/obs") {
+      const params = new URLSearchParams(location.search);
+      const layout = params.get("layout");
+      document.documentElement.classList.add("obs");
+      document.documentElement.dataset.overlayLayout = ["chart", "both"].includes(layout) ? layout : "reading";
+      document.documentElement.dataset.overlaySize = params.get("size") === "mini" ? "mini" : "full";
+    }
+  </script>
   <link rel="stylesheet" href="/viewer.css">
   <script src="/translations.js" defer></script>
   <script src="/viewer.js" defer></script>
@@ -17,6 +25,21 @@
       <label class="locale">
         <span data-text="language"></span>
         <select id="language"></select>
+      </label>
+      <label class="overlay-choice">
+        <span data-text="overlayLayout"></span>
+        <select id="overlay-layout">
+          <option value="reading" data-text="overlayReading"></option>
+          <option value="chart" data-text="overlayChart"></option>
+          <option value="both" data-text="overlayBoth"></option>
+        </select>
+      </label>
+      <label class="overlay-choice">
+        <span data-text="overlaySize"></span>
+        <select id="overlay-size">
+          <option value="full" data-text="overlayFull"></option>
+          <option value="mini" data-text="overlayMini"></option>
+        </select>
       </label>
       <a id="overlay" href="/obs" target="_blank" rel="noopener" data-text="overlay"></a>
     </header>

@@ -34,7 +34,7 @@ html.obs { color-scheme: normal; }
 html.obs, .obs body, .obs .display { background: transparent; }
 .obs main { width: 100%; padding: 12px 16px; }
 .obs header { margin: 0 0 2px; }
-.obs header h1, .obs header a, .obs .chart, .obs #range, .obs .gauge, .obs #extremes { display: none; }
+.obs header h1, .obs header a, .obs #range, .obs .gauge, .obs #extremes { display: none; }
 .obs .display { border: 0; padding: 0; }
 .obs .reading { font-size: clamp(32px, 15vw, 112px); line-height: 1.08; }
 .obs .reading, .obs #function, .obs .status {
@@ -60,7 +60,29 @@ html.obs, .obs body, .obs .display { background: transparent; }
 #feedback:empty, #saved:empty { display: none; }
 .obs .controls { display: none; }
 
-.locale { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; }
-.locale select { font: inherit; color: inherit; border: 1px solid var(--edge); border-radius: 6px; padding: 4px; background: var(--panel); }
+.locale, .overlay-choice { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; }
+.locale { margin-left: auto; }
+.locale select, .overlay-choice select { font: inherit; color: inherit; border: 1px solid var(--edge); border-radius: 6px; padding: 4px; background: var(--panel); }
 header a { margin-left: 0; }
-.obs .locale { display: none; }
+.obs .locale, .obs .overlay-choice,
+.obs[data-overlay-layout="reading"] .chart,
+.obs[data-overlay-layout="chart"] .display { display: none; }
+.obs .chart {
+  --edge: rgba(215, 231, 248, .28);
+  --muted: #d7e7f8;
+  --accent: #6fd4ff;
+  color: #fff;
+  background: rgba(12, 27, 44, .82);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.obs .chart canvas { height: 190px; }
+
+.obs[data-overlay-size="mini"] main { padding: 6px 8px; }
+.obs[data-overlay-size="mini"] .status, .obs[data-overlay-size="mini"] #function { font-size: .75rem; }
+.obs[data-overlay-size="mini"] .reading { font-size: clamp(24px, 10vw, 52px); }
+.obs[data-overlay-size="mini"] .chart { margin-top: 5px; padding: 6px 8px; }
+.obs[data-overlay-size="mini"] .chart h2 { font-size: .8rem; }
+.obs[data-overlay-size="mini"] .chart-head span, .obs[data-overlay-size="mini"] .axis { font-size: .7rem; }
+.obs[data-overlay-size="mini"] .chart canvas { height: 92px; margin-top: 6px; }
